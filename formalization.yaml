@@ -1,0 +1,197 @@
+version: v0.4
+project:
+  name: Sharp concentration tails for weakly reversible stochastic reaction networks
+  description: Can the exponential-time compact containment of Agazzi, Dembo and Eckmann (Lemma 2.1) be
+    quantified at the Poisson scale for weakly reversible stochastic mass-action networks? Fix such a
+    finite network, positive coefficient intervals, an initial concentration bound C₀ and 0 < ζ < 1. For
+    any supplied marked jump law satisfying the stopped compensation identities and starting with at most
+    C₀V particles, the probability of reaching total count VR by time H is at most min(1, (1+H) exp(−(1−ζ)
+    VR log R)). One radius threshold works for every V ≥ 1 and H ≥ 0. Lean constructs a common factorial
+    test and proves the bound, almost sure nonexplosion and exponential-time containment for consistent
+    stopped prefixes. It also proves a conditional late-window estimate and cut bounds for unit jumps.
+    In a birth–death example the unique normalized solution of the level equations attains the leading
+    exponent at a single stationary observation.
+  authors:
+  - Michael Mislan
+  responsible_maintainers:
+  - Michael Mislan
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - q-bio.MN
+  msc2020:
+  - 60J27
+  - 60J85
+  - 60F10
+sources:
+- title: Sharp concentration tails for weakly reversible stochastic reaction networks
+  authors:
+  - Michael Mislan
+  type: paper
+  relationship: formalizes
+  location: December 2026 manuscript, Sections 2-7 and 9, Appendix B
+  note: Partial formalization. Appendix B lists all compared declarations and their boundaries.
+- title: Large deviations theory for Markov jump models of chemical reaction networks
+  authors:
+  - Andrea Agazzi
+  - Amir Dembo
+  - Jean-Pierre Eckmann
+  location: arXiv:1701.02126v2, Lemma 2.1
+  id: https://arxiv.org/abs/1701.02126v2
+  type: paper
+  relationship: background
+  note: Compact containment on exponential windows under a generator condition motivates the question.
+  author_endorsement: not-contacted
+- title: Positive recurrence of weakly reversible stochastic reaction networks with mass-action kinetics
+  authors:
+  - Daniele Cappelletti
+  - Giulio Cuniberti
+  location: arXiv:2611.32819v2, recurrence theorem and preparatory paths
+  id: https://arxiv.org/abs/2611.32819v2
+  type: paper
+  relationship: background
+  note: The manuscript adapts the height and preparation method.
+  author_endorsement: not-contacted
+- title: Weakly reversible stochastic mass-action systems are positive recurrent
+  authors:
+  - Sibo Peng
+  - Chen Deng
+  - Yuntao Zou
+  - Ruixuan Li
+  location: arXiv:2611.36789v2, Section 8
+  id: https://arxiv.org/abs/2611.36789v2
+  type: paper
+  relationship: background
+  note: Affine selection motivates the local test construction.
+  author_endorsement: not-contacted
+status:
+  scope: For Theorem 3.1, Lean constructs a positive test valid at every stock and for every coefficient
+    row in a fixed box. The graph on pairs of hidden complexes and counter values is weakly reversible
+    and the hidden degree is common to every endpoint. For Theorem 2.1 the proof constructs an auxiliary
+    network, bounds the cost of returning to the initial stock, then uses discounted occupation to control
+    a first crossing. For any a,b > 0 it gives one radius with crossing probability at most exp(−bV) through
+    exp(aV) for all V ≥ 1. Section 4 gives the analytic recursion under the block and probability bounds.
+    Section 9 gives conditional cut estimates, a geometric remainder, existence and uniqueness for the
+    adverse level law and uniform stationary tail exponents.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6
+    framework: Codex
+    tool_setup: The author directed the research. OpenAI GPT-6 in Codex assisted with proof development,
+      Lean formalization, numerical checks and manuscript preparation.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: local machine
+  spend_usd: subscription-based
+  notes: The author directed the research. OpenAI GPT-6 in Codex assisted with proof development, Lean
+    formalization, numerical checks and manuscript preparation.
+fidelity:
+  divergences: Appendix B specifies the law. For each source below the boundary, label and deterministic
+    interval, stopped counts and integrated actual intensities must be integrable with equal expectations.
+    The labels are nonempty for padding. Constructing the process from a predictable policy, the filtration
+    theory of compensation and the extension to V < 1 are outside Lean. So are the discrete jump budget,
+    the probabilistic late-window comparisons, recovery and anchor arguments, invariant and periodic law
+    identification, sharpness on growing windows, numerical certification, Section 8 and Appendix A. The
+    stationary lower bound concerns one observation.
+review:
+  status: self-assessed
+  notes: Self-assessed against the manuscript and checked locally with Lean. No independent human statement
+    review or peer review is claimed.
+alignment:
+  namespace: ReactionNetworks.Tails
+  statements:
+  - source: Paper, Theorem 3.1, Sections 5-7
+    lean: ReactionNetworks.Tails.uniform_finite_test
+    module: Solution
+    status: proved
+    note: Theorem 3.1. For a finite weakly reversible graph of pairs (hidden complex, counter) with common
+      hidden degree, choose the tilt range before the box exp(±r). For each permitted tilt and r ≥ 0,
+      at each sufficiently high log pressure X one positive test works for all stocks and all coefficient
+      rows at once.
+  - source: Paper, Theorem 2.1, stopped crossing in Section 3
+    lean: ReactionNetworks.Tails.jump_sharp_crossing
+    module: Solution
+    status: proved
+    note: Theorem 2.1, stopped law. With weak reversibility, positive coefficient bounds and 0 < ζ < 1,
+      one radius threshold works for every V ≥ 1, H ≥ 0, initial count at most C₀V and compensated stopped
+      law. The nonempty label set permits padding.
+  - source: Paper, Theorem 2.1, crossing and nonexplosion
+    lean: ReactionNetworks.Tails.jump_consequences
+    module: Solution
+    status: proved
+    note: Theorem 2.1, localized law with weak reversibility, a positive rate box, initial count at most
+      C₀V and 0 < ζ < 1. The crossing bound holds for all large radii and all deadlines. Almost surely
+      each bounded interval has finitely many jumps. Given a,b > 0, a single radius bounds the hit probability
+      through exp(aV) by exp(−bV) at every V ≥ 1.
+  - source: Paper, Section 4, block recursion
+    lean: ReactionNetworks.Tails.late_from_blocks
+    module: Solution
+    status: proved
+    note: Section 4. For 0 < a < b ≤ 3 assume a polynomial envelope, lookback ≥ r, a visit bound with
+      exponent b, halving of the missed mass through the stated block count, and the recursive comparison
+      at 3r/2. The supplied window estimate then gives W ≤ (1+H) exp(−a VR log R) uniformly for V ≥ 1,
+      t,H ≥ 0 and sufficiently large R. The probability comparisons and lookback are inputs.
+  - source: Paper, Section 9.2, normalized level law
+    lean: ReactionNetworks.Tails.adverse_law
+    module: Solution
+    status: proved
+    note: Section 9.2. For V ≥ 1 and 0 ≤ δ ≤ 1/2 the adverse rates below give a unique normalized nonnegative
+      solution of adjacent balance. For any ζ > 0 and all sufficiently large R, uniformly in V and δ,
+      its tail at ⌈VR⌉ lies between exp(−(1+ζ) VR log R) and exp(−(1−ζ) VR log R). This is a single observation
+      of the level law.
+  - source: Paper, Section 9.2, unit-jump crossing
+    lean: ReactionNetworks.Tails.flux_crossing
+    module: Solution
+    status: proved
+    note: Section 9.2, unit steps from s ≤ N, stopped at N+1. For p ≥ 0 assume net cut flows U(n) − D(n+1)
+      ≥ p for s ≤ n ≤ N, U(s) ≤ W and n U(n) ≤ A D(n) for s < n ≤ N. With A > 0, s ≤ A, nonnegative U
+      on the cuts and D(N+1) ≥ 0, p R^N ≤ W exp(AR) for any R > 0. In the application U and D count expected
+      upward and downward departures.
+  - source: Paper, Section 9.1, cut bounds
+    lean: ReactionNetworks.Tails.enclosure_upper
+    module: Solution
+    status: proved
+    note: Section 9.1. For i < K take positive birth rates and positive balanced weights with d(0) = 0.
+      Form increments D as below and let S be their partial sums. Given the upper cut inequalities for
+      p ≤ 1 with u(K) = 0 and total pre-hit occupation at most T, the crossing probability is at most
+      min(1,(T+S_i)/S_K).
+  - source: Paper, Section 9.1, cut bounds
+    lean: ReactionNetworks.Tails.enclosure_lower
+    module: Solution
+    status: proved
+    note: Section 9.1. From level zero, use the same weights and increments with K > 0, T,p ≥ 0 and u(K)
+      = 0. Given exact cuts with residual r, occupation at least T(1−p) and D-weighted residual at most
+      B, p ≥ max(0,(T−B)/(S_K+T)). The stochastic comparison providing B and its numerical evaluation
+      are external.
+  - source: Paper, Section 9.1, stationary remainder
+    lean: ReactionNetworks.Tails.stationary_majorant
+    module: Solution
+    status: proved
+    note: Section 9.1. For V ≥ 2, 0 ≤ δ < 1 and w(0) = 1 use the adverse recursion. If the ratio at K
+      > 0 is below one, w is summable. The normalized mean of any profile nonnegative through K and held
+      constant thereafter is bounded by the finite sum with geometric remainder below. Comparison with
+      survivors is external.
+  - source: Paper, Section 9.2, stationary exponents
+    lean: ReactionNetworks.Tails.flux_sharp_upper
+    module: Solution
+    status: proved
+    note: Section 9.2. For a ≥ 0, ζ > 0 and nonnegative births with positive deaths above zero, assume
+      (n+1)b(n)/d(n+1) ≤ aV. Any normalized nonnegative balanced law has tail at ⌈VR⌉ at most exp(−(1−ζ)
+      VR log R) for V ≥ 1 and R ≥ exp(a/ζ).
+  - source: Paper, Section 9.2, stationary exponents
+    lean: ReactionNetworks.Tails.flux_sharp_lower
+    module: Solution
+    status: proved
+    note: Section 9.2. For 0 < c ≤ a, ζ > 0 and positive deaths above zero, assume cV ≤ (n+1)b(n)/d(n+1)
+      ≤ aV. The mass at ⌈VR⌉ gives a tail lower bound of exp(−(1+ζ) VR log R) for every normalized nonnegative
+      balanced law at V ≥ 1, with a common cutoff. This is a stationary tail at one time.

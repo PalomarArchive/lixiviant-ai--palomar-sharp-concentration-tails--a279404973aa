@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ReactionNetworks.Tails.uniform_finite_test",
+    "ReactionNetworks.Tails.jump_sharp_crossing",
+    "ReactionNetworks.Tails.jump_consequences",
+    "ReactionNetworks.Tails.late_from_blocks",
+    "ReactionNetworks.Tails.adverse_law",
+    "ReactionNetworks.Tails.flux_crossing",
+    "ReactionNetworks.Tails.enclosure_upper",
+    "ReactionNetworks.Tails.enclosure_lower",
+    "ReactionNetworks.Tails.stationary_majorant",
+    "ReactionNetworks.Tails.flux_sharp_upper",
+    "ReactionNetworks.Tails.flux_sharp_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
